@@ -11,14 +11,15 @@ COPY ytdlp ./ytdlp
 COPY demucs ./demucs
 RUN CGO_ENABLED=1 GOOS=linux go build -a -installsuffix cgo -o demucs-web
 
-FROM python:3.11-slim
+FROM ghcr.io/astral-sh/uv:debian-slim
 LABEL org.opencontainers.image.source="https://github.com/jtagcat/demucs-web"
 WORKDIR /wd
 
 RUN apt-get update && apt-get install -y \
   ffmpeg \
   && rm -rf /var/lib/apt/lists/*
-RUN pip install yt-dlp demucs
+RUN uv tool install --python 3.14 --with numpy demucs
+RUN uv tool install yt-dlp
 
 COPY --from=builder /wd/demucs-web ./
 CMD ["./demucs-web"]
