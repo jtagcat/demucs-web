@@ -26,7 +26,7 @@
       <td>
         {{- if eq .State 0 -}}<span role="img" aria-label="queued">📥</span>
         {{- else if eq .State 1 -}}<span role="img" aria-label="processing">⏳</span>
-        {{- else if eq .State 2 -}}<span role="img" aria-label="done">✅</span>
+        {{- else if eq .State 2 -}}<span role="img" aria-label="done">✅</span></form>
         {{- else -}}<span role="img" aria-label="failed">❌</span>
         {{- end -}}
       </td>
@@ -40,7 +40,7 @@
         {{- end }}
       </td>
       <td>{{ .Model }}</td>
-      <td><a class="name" , href="{{ .Link }}">{{.Name}}{{ if not .Name }}{{.Link}}{{end}}</a></td>
+      <td><a class="name" href="{{ .Link }}">{{.Name}}{{ if not .Name }}{{.Link}}{{end}}</a> <!-- <form action="/eemalda" method="POST"><button name="id" value="{{ .ID }}">🗙</button></form> --></td>
       {{- if eq .State 2 -}}
       <td>
         {{- if ne (len .Downloads) 0 }}
