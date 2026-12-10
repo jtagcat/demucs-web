@@ -16,7 +16,7 @@ LABEL org.opencontainers.image.source="https://github.com/jtagcat/demucs-web"
 WORKDIR /wd
 
 RUN apt-get update && apt-get install -y \
-  ffmpeg \
+  ffmpeg ca-certificates \
   && rm -rf /var/lib/apt/lists/*
 RUN uv tool install --python 3.14 --with numpy demucs
 RUN uv tool install yt-dlp
